@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Platform Demo</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Inter font and general theme */
+        body { font-family: 'Inter', sans-serif; }
+        .screen { display: none; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1D4ED8',
+                        'secondary-gray': '#E5E7EB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-primary-blue cursor-pointer" onclick="showScreen('dashboard')">SkillSpark</h1>
+            <nav id="nav-actions" class="text-sm font-medium space-x-4">
+                <!-- Navigation links will be managed by JS -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- 1. LOGIN SCREEN (Simulates 'users' Authentication Module) -->
+        <section id="login" class="screen flex items-center justify-center">
+            <div class="w-full max-w-md bg-white p-8 shadow-2xl rounded-xl">
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Welcome Back</h2>
+                <p class="text-gray-600 mb-6">Simulated Authentication Interface</p>
+                <button onclick="loginUser('student')" class="w-full mb-4 px-4 py-2 bg-primary-blue text-white rounded-lg font-semibold hover:bg-blue-700 transition duration-150">
+                    Login as Student (Demo)
+                </button>
+                <button onclick="loginUser('instructor')" class="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-secondary-gray transition duration-150">
+                    Login as Instructor (Demo)
+                </button>
+                <p class="mt-4 text-center text-sm text-gray-500">
+                    <span class="font-medium">Abstraction:</span> This hides the complexity of password hashing, OAuth, and token generation.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. DASHBOARD SCREEN (Simulates Course Browsing/Management) -->
+        <section id="dashboard" class="screen">
+            <div id="welcome-message" class="mb-8 p-4 bg-primary-blue/10 rounded-xl">
+                <h2 class="text-3xl font-bold text-primary-blue">Hello, Demo User!</h2>
+                <p class="text-gray-600" id="user-role"></p>
+            </div>
+            
+            <h3 class="text-2xl font-semibold text-gray-800 mb-4">All Courses (Course Management Module)</h3>
+            <div id="course-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Course Cards will be inserted here by JS -->
+            </div>
+        </section>
+
+        <!-- 3. COURSE DETAIL SCREEN (Simulates Low Coupling & Abstraction) -->
+        <section id="course-detail" class="screen">
+            <button onclick="showScreen('dashboard')" class="text-primary-blue font-medium mb-4 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Dashboard
+            </button>
+            <div id="course-details-content" class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 id="course-title" class="text-4xl font-extrabold text-gray-900 mb-2"></h2>
+                <p id="course-instructor" class="text-lg text-gray-600 mb-4"></p>
+                <p id="course-description" class="text-gray-700 mb-6"></p>
+
+                <!-- Actions based on role and state -->
+                <div id="course-actions" class="mb-8 border-t pt-4 flex space-x-4">
+                    <!-- Buttons like Enroll, Manage, Take Quiz -->
+                </div>
+
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Lectures (Low Coupling)</h3>
+                <ul id="lecture-list" class="space-y-3">
+                    <!-- Lectures will be inserted here -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. QUIZ SCREEN (Simulates 'quiz_engine' Cohesion & Information Hiding) -->
+        <section id="quiz-view" class="screen">
+            <div class="w-full max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-primary-blue mb-2">Assessment: <span id="quiz-course-title"></span></h2>
+                <p class="text-gray-600 mb-6">Quiz Engine Module - High Cohesion & Information Hiding in practice.</p>
+                
+                <form id="quiz-form" class="space-y-6">
+                    <!-- Quiz questions rendered here -->
+                </form>
+                
+                <button id="submit-quiz-btn" onclick="submitQuiz()" class="mt-8 w-full px-6 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition duration-150">
+                    Submit Quiz (Simulates Grading Service)
+                </button>
+                <div id="quiz-result" class="mt-4 p-4 text-center hidden rounded-lg"></div>
+            </div>
+        </section>
+
+        <!-- 5. CERTIFICATION SCREEN (Simulates 'certification' Low Coupling) -->
+        <section id="certification-view" class="screen flex items-center justify-center">
+            <div class="w-full max-w-xl bg-white p-10 rounded-xl shadow-2xl text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-green-500 mb-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Congratulations!</h2>
+                <p class="text-lg text-gray-600 mb-6">You successfully completed the final assessment.</p>
+                
+                <p class="text-sm text-gray-500 mb-4">
+                    <span class="font-medium">Low Coupling:</span> This download is triggered with minimal data (User ID, Course ID, Score) from the Course Management module.
+                </p>
+
+                <button onclick="downloadCertificate()" class="px-8 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition duration-150">
+                    Download Certificate
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Simulated Backend Data (Information Hiding) ---
+        const MOCK_DATA = {
+            courses: [
+                { id: 1, title: "Modern Django Web Design", instructor: "Jane Doe (ID: 101)", description: "Learn how to build scalable web applications following best architectural patterns.", enrolled: true, status: 'in-progress', quizId: 'Q101' },
+                { id: 2, title: "Microservices with Python", instructor: "Dr. John Smith (ID: 102)", description: "Master the art of breaking down monolithic applications into microservices.", enrolled: false, status: 'available', quizId: 'Q102' },
+                { id: 3, title: "Advanced Frontend Architecture", instructor: "Jane Doe (ID: 101)", description: "Deep dive into React and state management.", enrolled: true, status: 'completed', quizId: 'Q103' },
+            ],
+            lectures: {
+                1: [{ title: "Introduction to Abstraction", id: 101 }, { title: "Modularity and Django Apps", id: 102 }, { title: "Lecture 3: Understanding Cohesion", id: 103 }],
+                2: [{ title: "What are Services?", id: 201 }, { title: "Low Coupling in Practice", id: 202 }],
+            },
+            quizzes: {
+                // Information Hiding: Questions are public, answers are private (simulated in grading)
+                'Q101': { 
+                    courseTitle: 'Modern Django Web Design',
+                    questions: [
+                        { id: 'q1', text: "Which principle focuses on modules having a single, well-defined purpose?", options: ['A) Abstraction', 'B) Coupling', 'C) Cohesion', 'D) Hiding'] },
+                        { id: 'q2', text: "What did we use to establish the Student/Instructor roles?", options: ['A) Inheritance', 'B) JSON fields', 'C) Global State', 'D) None'] }
+                    ]
+                },
+            },
+            // The true answers are hidden deep in the backend service (Information Hiding)
+            // For grading simulation: Q101 answers are q1=C, q2=A
+        };
+        
+        // --- Global State ---
+        let currentState = {
+            isLoggedIn: false,
+            userRole: null, // 'student' or 'instructor'
+            currentCourseId: null,
+            currentQuizId: null,
+        };
+
+        // --- Core UI Functions ---
+
+        const showScreen = (screenId, params = {}) => {
+            document.querySelectorAll('.screen').forEach(el => el.style.display = 'none');
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.style.display = 'flex'; // Use flex for centering/layout
+                window.scrollTo(0, 0); // Scroll to top on screen change
+            } else {
+                console.error(`Screen ID ${screenId} not found.`);
+                return;
+            }
+
+            // Update UI based on screen
+            if (screenId === 'dashboard') {
+                renderDashboard();
+            } else if (screenId === 'course-detail') {
+                renderCourseDetail(params.courseId);
+            } else if (screenId === 'quiz-view') {
+                renderQuiz(params.quizId);
+            }
+        };
+
+        const renderNavBar = () => {
+            const navActions = document.getElementById('nav-actions');
+            navActions.innerHTML = '';
+            if (currentState.isLoggedIn) {
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'text-gray-500 hover:text-red-600 transition duration-150';
+                logoutBtn.textContent = 'Logout';
+                logoutBtn.onclick = logoutUser;
+                navActions.appendChild(logoutBtn);
+            }
+        };
+
+        // --- 1. Authentication (users module) ---
+
+        const loginUser = (role) => {
+            currentState.isLoggedIn = true;
+            currentState.userRole = role;
+            renderNavBar();
+            showScreen('dashboard');
+        };
+
+        const logoutUser = () => {
+            currentState.isLoggedIn = false;
+            currentState.userRole = null;
+            renderNavBar();
+            showScreen('login');
+        };
+
+        // --- 2. Dashboard (Decomposition & Modularity) ---
+
+        const renderDashboard = () => {
+            if (!currentState.isLoggedIn) {
+                return showScreen('login');
+            }
+            
+            document.getElementById('user-role').textContent = `Role: ${currentState.userRole.charAt(0).toUpperCase() + currentState.userRole.slice(1)}`;
+
+            const courseListEl = document.getElementById('course-list');
+            courseListEl.innerHTML = '';
+
+            MOCK_DATA.courses.forEach(course => {
+                const isEnrolled = course.enrolled && currentState.userRole === 'student';
+                const actionText = isEnrolled ? 'View Course' : 'Enroll Now';
+                const statusColor = isEnrolled ? 'bg-green-100 text-green-700' : 'bg-secondary-gray text-gray-700';
+
+                const cardHtml = `
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-primary-blue">
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded ${statusColor}">${course.status.toUpperCase()}</span>
+                        <h4 class="text-xl font-bold mt-2 mb-2 text-gray-900">${course.title}</h4>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3">${course.description}</p>
+                        
+                        <button onclick="showScreen('course-detail', {courseId: ${course.id}})" class="w-full mt-2 px-4 py-2 bg-primary-blue text-white rounded-lg font-semibold hover:bg-blue-700 transition duration-150">
+                            ${actionText}
+                        </button>
+                    </div>
+                `;
+                courseListEl.innerHTML += cardHtml;
+            });
+        };
+
+        // --- 3. Course Detail (Abstraction & Low Coupling) ---
+
+        const renderCourseDetail = (courseId) => {
+            currentState.currentCourseId = courseId;
+            const course = MOCK_DATA.courses.find(c => c.id === courseId);
+            if (!course) {
+                return showScreen('dashboard');
+            }
+
+            document.getElementById('course-title').textContent = course.title;
+            document.getElementById('course-instructor').textContent = `Taught by ${course.instructor.split('(')[0]}`;
+            document.getElementById('course-description').textContent = course.description;
+            
+            const actionsEl = document.getElementById('course-actions');
+            actionsEl.innerHTML = '';
+            
+            const lectureListEl = document.getElementById('lecture-list');
+            lectureListEl.innerHTML = '';
+            
+            const lectures = MOCK_DATA.lectures[course.id] || [];
+            lectures.forEach(lecture => {
+                lectureListEl.innerHTML += `
+                    <li class="p-3 bg-secondary-gray rounded-lg flex justify-between items-center hover:bg-gray-300 cursor-pointer transition duration-150">
+                        <span class="font-medium">${lecture.title}</span>
+                        <span class="text-sm text-primary-blue">Watch Lecture</span>
+                    </li>
+                `;
+            });
+
+            // Action Button Logic (Abstraction)
+            if (currentState.userRole === 'student') {
+                if (course.status === 'completed') {
+                    actionsEl.innerHTML += `
+                        <button onclick="showScreen('certification-view')" class="px-6 py-3 bg-green-600 text-white rounded-lg font-bold">
+                            Download Certificate (Certification Module)
+                        </button>
+                    `;
+                } else if (course.status === 'in-progress') {
+                     actionsEl.innerHTML += `
+                        <button onclick="showScreen('quiz-view', {quizId: '${course.quizId}'})" class="px-6 py-3 bg-red-600 text-white rounded-lg font-bold">
+                            Take Final Quiz (Quiz Engine Module)
+                        </button>
+                    `;
+                } else {
+                    actionsEl.innerHTML += `
+                        <button class="px-6 py-3 bg-green-500 text-white rounded-lg font-bold">
+                            Enroll Now (Abstraction: Hides Enrollment Service)
+                        </button>
+                    `;
+                }
+            } else if (currentState.userRole === 'instructor') {
+                actionsEl.innerHTML += `
+                    <button class="px-6 py-3 bg-yellow-600 text-white rounded-lg font-bold">
+                        Manage Content (Cohesion: Handles all content updates)
+                    </button>
+                `;
+            }
+        };
+        
+        // --- 4. Quiz View (Cohesion & Information Hiding) ---
+
+        const renderQuiz = (quizId) => {
+            currentState.currentQuizId = quizId;
+            const quiz = MOCK_DATA.quizzes[quizId];
+            if (!quiz) {
+                // If quiz ID doesn't exist (simulating Low Coupling failure)
+                // Note: We use a custom modal or message box instead of alert()
+                const resultEl = document.getElementById('quiz-result');
+                resultEl.classList.remove('hidden');
+                resultEl.className = 'mt-4 p-4 text-center rounded-lg bg-yellow-200 text-yellow-800';
+                resultEl.innerHTML = '<p class="font-bold">Error:</p><p>Quiz not found. Linking failed due to potential Low Coupling error in the backend.</p>';
+                return showScreen('dashboard');
+            }
+
+            document.getElementById('quiz-course-title').textContent = quiz.courseTitle;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('submit-quiz-btn').classList.remove('hidden');
+
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.innerHTML = '';
+
+            quiz.questions.forEach((q, index) => {
+                const optionsHtml = q.options.map(opt => `
+                    <label class="block p-3 border border-secondary-gray rounded-lg hover:bg-secondary-gray transition duration-150 cursor-pointer">
+                        <input type="radio" name="${q.id}" value="${opt.charAt(0)}" required class="mr-3">
+                        ${opt}
+                    </label>
+                `).join('');
+
+                quizForm.innerHTML += `
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="font-semibold mb-3 text-gray-800">${index + 1}. ${q.text}</p>
+                        <div class="space-y-2">${optionsHtml}</div>
+                    </div>
+                `;
+            });
+        };
+
+        const submitQuiz = () => {
+            const form = document.getElementById('quiz-form');
+            const data = new FormData(form);
+            const submittedAnswers = {};
+            
+            // Collect answers
+            for (const [key, value] of data.entries()) {
+                submittedAnswers[key] = value;
+            }
+
+            // --- SIMULATED GRADING SERVICE (Cohesion & Information Hiding) ---
+            
+            // Information Hiding: The answers are known ONLY to this service layer.
+            const correctAnswers = { 'q1': 'C', 'q2': 'A' }; 
+            let score = 0;
+            
+            for (const qId in submittedAnswers) {
+                if (submittedAnswers[qId] === correctAnswers[qId]) {
+                    score++;
+                }
+            }
+            
+            const total = Object.keys(correctAnswers).length;
+            const percentage = (score / total) * 100;
+            
+            const resultEl = document.getElementById('quiz-result');
+            resultEl.classList.remove('hidden');
+            document.getElementById('submit-quiz-btn').classList.add('hidden');
+            
+            let resultClass = percentage >= 50 ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800';
+            
+            resultEl.className = `mt-4 p-4 text-center rounded-lg ${resultClass}`;
+            resultEl.innerHTML = `
+                <p class="text-xl font-bold">Quiz Submitted!</p>
+                <p class="text-lg">Your Score: ${percentage.toFixed(0)}% (${score}/${total})</p>
+                <p class="mt-2 text-sm">Grading was handled by the highly cohesive **Quiz Engine Service**.</p>
+                <button onclick="showScreen('dashboard')" class="mt-4 text-primary-blue underline">Return to Dashboard</button>
+            `;
+
+            // If passed, update course status (Simulated Low Coupling feedback)
+            if (percentage >= 50) {
+                const course = MOCK_DATA.courses.find(c => c.id === currentState.currentCourseId);
+                if (course) {
+                    course.status = 'completed';
+                }
+            }
+        };
+        
+        // --- 5. Certification View (Low Coupling) ---
+        
+        const downloadCertificate = () => {
+            // Note: We use a custom message box instead of alert()
+            const resultEl = document.getElementById('certification-view').querySelector('.w-full');
+            resultEl.style.border = '2px solid #10B981';
+            resultEl.style.backgroundColor = '#F0FDF4';
+            resultEl.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-green-500 mb-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Success!</h2>
+                <p class="text-lg text-gray-700 mb-6">Certification Service triggered! A secure, stamped PDF certificate has been generated.</p>
+                <button onclick="showScreen('dashboard')" class="px-6 py-2 bg-primary-blue text-white font-bold rounded-lg hover:bg-blue-700 transition duration-150">
+                    Go to Dashboard
+                </button>
+            `;
+        };
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            showScreen('login');
+            renderNavBar();
+        });
+    </script>
+</body>
+</html>
